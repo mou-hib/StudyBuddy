@@ -1,0 +1,335 @@
+============================================================
+  STUDYBUDDY ESB — GUIDE DE PRÉSENTATION COMPLET
+  Projet Laravel — PHP CRUD / MVC
+============================================================
+
+PRÉREQUIS INSTALLÉS SUR LA MACHINE
+------------------------------------
+  - PHP 8.0.2 ou supérieur
+  - Composer (gestionnaire de dépendances PHP)
+  - MySQL / XAMPP / WAMP (serveur de base de données)
+  - Un terminal (CMD, PowerShell, ou terminal XAMPP)
+
+
+============================================================
+  ÉTAPE 1 — DÉMARRER MYSQL
+============================================================
+
+Si vous utilisez XAMPP :
+  1. Ouvrir XAMPP Control Panel
+  2. Cliquer "Start" à côté de "MySQL"
+  3. Vérifier que le bouton devient vert (Running)
+
+Si MySQL est installé en standalone :
+  - Il démarre généralement automatiquement avec Windows
+  - Vérifier dans Services Windows que "MySQL" est actif
+
+
+============================================================
+  ÉTAPE 2 — CRÉER LA BASE DE DONNÉES
+============================================================
+
+Option A — Via phpMyAdmin (XAMPP) :
+  1. Ouvrir le navigateur → http://localhost/phpmyadmin
+  2. Cliquer "Nouvelle base de données" (panneau gauche)
+  3. Nom : studybuddy_esb
+  4. Interclassement : utf8mb4_unicode_ci
+  5. Cliquer "Créer"
+
+Option B — Via terminal MySQL :
+  mysql -u root -p
+  (laisser le mot de passe vide si pas configuré)
+  CREATE DATABASE studybuddy_esb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  EXIT;
+
+
+============================================================
+  ÉTAPE 3 — OUVRIR LE DOSSIER DU PROJET
+============================================================
+
+Chemin du projet :
+  C:\Users\mouhi\Desktop\PI_bis\studybuddy_base
+
+Ouvrir un terminal PowerShell dans ce dossier :
+  - Naviguer dans l'Explorateur Windows jusqu'au dossier
+  - Clic droit dans le dossier → "Ouvrir dans le terminal"
+  ou
+  - Ouvrir PowerShell et taper :
+    cd "C:\Users\mouhi\Desktop\PI_bis\studybuddy_base"
+
+
+============================================================
+  ÉTAPE 4 — VÉRIFIER LE FICHIER .env
+============================================================
+
+Le fichier .env se trouve à la racine du projet.
+Les paramètres importants sont :
+
+  DB_CONNECTION=mysql
+  DB_HOST=127.0.0.1
+  DB_PORT=3306
+  DB_DATABASE=studybuddy_esb
+  DB_USERNAME=root
+  DB_PASSWORD=
+
+  APP_URL=http://localhost:8000
+
+Si le fichier .env n'existe pas, copier .env.example :
+  copy .env.example .env
+  php artisan key:generate
+
+
+============================================================
+  ÉTAPE 5 — INSTALLER LES DÉPENDANCES (si nécessaire)
+============================================================
+
+Si le dossier "vendor" est absent ou incomplet :
+  composer install
+
+Attendre la fin du téléchargement (peut prendre 1-2 minutes
+selon la connexion internet).
+
+
+============================================================
+  ÉTAPE 6 — CRÉER LES TABLES ET INSÉRER LES DONNÉES
+============================================================
+
+Exécuter cette commande dans le terminal :
+
+  php artisan migrate:fresh --seed
+
+Cette commande :
+  - Supprime toutes les tables existantes (fresh)
+  - Recrée toutes les tables selon les migrations
+  - Insère les données de test (--seed)
+
+Résultat attendu dans le terminal :
+  Seeding: DatabaseSeeder
+  Database seeding completed successfully.
+
+
+============================================================
+  ÉTAPE 7 — LANCER LE SERVEUR
+============================================================
+
+Dans le terminal, taper :
+
+  php artisan serve
+
+Résultat attendu :
+  INFO  Server running on [http://127.0.0.1:8000].
+
+Ouvrir le navigateur et aller à :
+  http://localhost:8000
+
+La page d'accueil StudyBuddy ESB doit s'afficher.
+
+IMPORTANT : Laisser ce terminal ouvert pendant toute
+la durée de la présentation.
+
+
+============================================================
+  ÉTAPE 8 — COMPTES DE TEST (tous : password123)
+============================================================
+
+ADMINISTRATEUR :
+  Email    : admin@esb.tn
+  Password : password123
+  Accès    : Tableau de bord admin, gestion utilisateurs,
+             validation tuteurs, gestion des matières
+
+TUTEURS (en profil validé) :
+  Email    : amira.bensalem@esb.tn     Password : password123
+  Email    : mehdi.gharbi@esb.tn       Password : password123
+  Email    : yasmine.trabelsi@esb.tn   Password : password123
+  Email    : omar.jebali@esb.tn        Password : password123
+  Email    : salma.mansouri@esb.tn     Password : password123
+  Email    : karim.hadded@esb.tn       Password : password123
+
+TUTORÉS (étudiants) :
+  Email    : mouhib.mejri@esb.tn       Password : password123
+  Email    : alaeddine.khalledi@esb.tn Password : password123
+  Email    : oussema.rebai@esb.tn      Password : password123
+
+
+============================================================
+  ÉTAPE 9 — SCÉNARIO DE DÉMONSTRATION
+============================================================
+
+--- DÉMONSTRATION 1 : CÔTÉ TUTORÉ (étudiant) ---
+
+1. Aller sur http://localhost:8000
+2. Cliquer "Connexion" dans la navigation
+3. Se connecter avec : mouhib.mejri@esb.tn / password123
+4. Le tableau de bord s'affiche avec les statistiques
+
+-- CRUD Demandes de session --
+5. Cliquer "Mes demandes" dans la barre latérale gauche
+6. Cliquer "Nouvelle demande" (bouton haut de page)
+7. Remplir le formulaire :
+   - Choisir un tuteur (ex: Amira Bensalem)
+   - Choisir une matière (ex: Mathématiques)
+   - Remplir les objectifs
+   - Ajouter des créneaux préférés (optionnel)
+8. Cliquer "Envoyer la demande"
+9. La demande apparaît dans la liste avec statut "En attente"
+10. Cliquer sur la demande pour voir les détails
+11. Cliquer "Modifier" pour éditer (si statut = en attente)
+12. Modifier les objectifs et sauvegarder
+13. Revenir et cliquer "Supprimer" pour démontrer la suppression
+
+-- Trouver un tuteur --
+14. Cliquer "Trouver un tuteur" dans la sidebar
+15. Utiliser la barre de recherche (ex: taper "Amira")
+16. Filtrer par matière dans le menu déroulant
+17. Cliquer sur un tuteur pour voir son profil et ses évaluations
+
+-- CRUD Évaluations --
+18. Cliquer "Mes évaluations" dans la sidebar
+19. (Les évaluations ne peuvent se faire que sur des sessions
+    terminées — une session "effectuée" est créée par le seeder)
+20. Cliquer "Nouvelle évaluation"
+21. Choisir la session, attribuer une note (1-5 étoiles),
+    ajouter un commentaire
+22. Sauvegarder et voir l'évaluation dans la liste
+
+--- DÉMONSTRATION 2 : CÔTÉ TUTEUR ---
+
+1. Se déconnecter (bouton rouge en bas de la sidebar)
+2. Se connecter avec : amira.bensalem@esb.tn / password123
+3. Le tableau de bord tuteur s'affiche
+
+-- Gestion des demandes reçues --
+4. Les demandes envoyées par les tutorés apparaissent
+5. Cliquer "Accepter" ou "Refuser" sur une demande
+
+-- CRUD Sessions --
+6. Cliquer "Mes sessions" dans la sidebar
+7. Cliquer "Planifier une session"
+8. Choisir une demande acceptée, définir date/heure et lieu
+9. La session est créée avec statut "Planifiée"
+10. Modifier la session pour changer le statut en "Effectuée"
+
+--- DÉMONSTRATION 3 : CÔTÉ ADMIN ---
+
+1. Se déconnecter
+2. Se connecter avec : admin@esb.tn / password123
+3. Le tableau de bord admin s'affiche
+
+-- Vue d'ensemble --
+4. Voir les statistiques globales (tuteurs en attente, utilisateurs)
+5. Valider ou refuser un tuteur en attente
+
+-- Gestion des utilisateurs --
+6. Cliquer "Utilisateurs" dans la sidebar
+7. Voir la liste complète des utilisateurs avec leurs rôles
+
+-- CRUD Matières --
+8. Cliquer "Matières" dans la sidebar
+9. Cliquer "Ajouter une matière"
+10. Entrer le nom d'une nouvelle matière (ex: "Intelligence Artificielle")
+11. Sauvegarder — la matière apparaît dans la liste
+12. Modifier le nom de la matière
+13. Supprimer une matière
+
+
+============================================================
+  ÉTAPE 10 — PAGES PUBLIQUES (sans connexion)
+============================================================
+
+Ces pages sont accessibles à tous les visiteurs :
+
+  http://localhost:8000           → Page d'accueil
+  http://localhost:8000/tuteurs   → Liste des tuteurs validés
+                                    (recherche + filtre matière)
+  http://localhost:8000/about     → À propos de StudyBuddy
+  http://localhost:8000/contact   → Page contact avec formulaire
+  http://localhost:8000/login     → Connexion
+  http://localhost:8000/register  → Inscription
+
+
+============================================================
+  ARCHITECTURE DU PROJET (pour expliquer en présentation)
+============================================================
+
+MODÈLE MVC Laravel :
+  - Models      → app/Models/          (Utilisateur, ProfilTuteur,
+                                         DemandeSession, SessionTutorat,
+                                         Evaluation, Matiere)
+  - Controllers → app/Http/Controllers/ (PageController, AuthController,
+                                         DemandeController, TuteurController,
+                                         SessionController, EvaluationController,
+                                         MatiereController, AdminController)
+  - Views       → resources/views/     (Blade templates .blade.php)
+  - Routes      → routes/web.php       (toutes les routes HTTP)
+
+BASE DE DONNÉES (6 tables) :
+  - utilisateurs         → tous les comptes (admin, tuteur, tutoré)
+  - profil_tuteurs       → candidatures et profils des tuteurs
+  - matieres             → matières enseignées
+  - tuteur_matieres      → pivot many-to-many tuteur ↔ matière
+  - demande_sessions     → demandes de tutorat (tutoré → tuteur)
+  - sessions             → sessions planifiées (tuteur)
+  - evaluations          → notes et commentaires (tutoré → session)
+
+SYSTÈME DE RÔLES :
+  - Middleware CheckRole → app/Http/Middleware/CheckRole.php
+  - 3 rôles : admin / tuteur / tutoré
+  - Chaque groupe de routes est protégé par middleware('role:xxx')
+
+
+============================================================
+  EN CAS DE PROBLÈME
+============================================================
+
+Erreur "No application encryption key" :
+  → php artisan key:generate
+
+Erreur de connexion MySQL :
+  → Vérifier que MySQL est bien démarré
+  → Vérifier les identifiants dans .env (root / mot de passe vide)
+
+Page blanche ou erreur 500 :
+  → Vérifier le fichier storage/logs/laravel.log pour les détails
+  → php artisan config:clear
+  → php artisan cache:clear
+
+Erreur "Class not found" :
+  → composer dump-autoload
+
+Tout réinitialiser (base + données) :
+  → php artisan migrate:fresh --seed
+
+Port 8000 déjà utilisé :
+  → php artisan serve --port=8001
+  → Puis aller sur http://localhost:8001
+
+
+============================================================
+  COMMANDES UTILES (résumé rapide)
+============================================================
+
+  composer install              → Installer les dépendances
+  php artisan migrate:fresh --seed → Réinitialiser la BDD
+  php artisan serve             → Démarrer le serveur
+  php artisan key:generate      → Générer la clé app
+  php artisan config:clear      → Vider le cache config
+  php artisan cache:clear       → Vider le cache
+
+
+============================================================
+  ORDRE DE DÉMONSTRATION RECOMMANDÉ
+============================================================
+
+  1. Montrer la page d'accueil (sans connexion)
+  2. Montrer la liste des tuteurs + recherche
+  3. Se connecter en tutoré → créer une demande
+  4. Se déconnecter → se connecter en tuteur → accepter la demande
+  5. Le tuteur planifie une session
+  6. Se déconnecter → se connecter en tutoré → évaluer la session
+  7. Se déconnecter → se connecter en admin → valider un tuteur,
+     gérer les matières, voir les utilisateurs
+
+Bonne présentation !
+
+============================================================
